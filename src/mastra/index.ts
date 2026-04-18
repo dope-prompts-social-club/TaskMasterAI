@@ -59,7 +59,7 @@ class ProductionPinoLogger extends MastraLogger {
 
 registerCronWorkflow(
   `TZ=${process.env.SCHEDULE_CRON_TIMEZONE || "America/Los_Angeles"} ${process.env.SCHEDULE_CRON_EXPRESSION || "0 9 * * 1"}`,
-  weeklySummaryWorkflow
+  weeklySummaryWorkflow,
 );
 
 export const mastra = new Mastra({
@@ -91,7 +91,7 @@ export const mastra = new Mastra({
   },
   server: {
     host: "0.0.0.0",
-    port: 5000,
+    port: 5001,
     middleware: [
       async (c, next) => {
         const mastra = c.get("mastra");
